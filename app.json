@@ -12,6 +12,12 @@
         "android.permission.WAKE_LOCK",
         "android.permission.INTERNET"
       ]
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "4495dc31-4ae3-470c-ba60-7e04b7e09799"
+      }
+    },
+    "owner": "deltov1s-team"
   }
 }
