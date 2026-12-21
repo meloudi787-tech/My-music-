@@ -6,8 +6,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,21 +20,6 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-
-      - name: Init EAS Project
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: eas init --account deltov1s-team --non-interactive
-
-      - name: Commit EAS project config
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet; then
-            git add -A
-            git commit -m "chore: link Expo EAS project"
-            git push
-          fi
 
       - name: Build APK
         env:
